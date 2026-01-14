@@ -74,24 +74,24 @@ const App = () => (
                     
                     {/* Protected routes - require authentication */}
                     <Route path="/researchers" element={
-                      <ProtectedRoute>
+                      
                         <Researchers />
-                      </ProtectedRoute>
+                     
                     } />
                     <Route path="/research-aids" element={
-                      <ProtectedRoute>
+                      
                         <ResearchAides />
-                      </ProtectedRoute>
+                     
                     } />
                     <Route path="/researcher/:id" element={
-                      <ProtectedRoute>
+                      
                         <ResearcherProfile />
-                      </ProtectedRoute>
+                     
                     } />
                     <Route path="/workspace/:projectId" element={
-                      <ProtectedRoute>
+                      
                         <WorkspaceDetails />
-                      </ProtectedRoute>
+                     
                     } />
                     
                     {/* Dashboard routes - require authentication */}
@@ -111,14 +111,14 @@ const App = () => (
                      
                     } />
                     <Route path="/researcher-dashboard" element={
-                      <ProtectedRoute>
+                      
                         <ResearcherDashboard />
-                      </ProtectedRoute>
+                     
                     } />
                     <Route path="/research-aids-dashboard" element={
-                      <ProtectedRoute>
+                      
                         <ResearchAidsDashboard />
-                      </ProtectedRoute>
+                     
                     } />
                     <Route path="/sessions" element={
                       
