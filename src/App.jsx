@@ -1,0 +1,154 @@
+import { Suspense, lazy } from "react";
+import { Toaster } from "./components/ui/toaster";
+import { Toaster as Sonner } from "./components/ui/sonner";
+import { TooltipProvider } from "./components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import { AuthProvider } from "./hooks/useAuth";
+import LoadingSpinner from "./components/LoadingSpinner";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Sidebar from "./components/Sidebar"; // Import the Sidebar component
+
+const queryClient = new QueryClient();
+
+const Index = lazy(() => import("./pages/Index"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const ResearcherDashboard = lazy(() => import("./pages/ResearcherDashboard"));
+const ResearchAidsDashboard = lazy(() => import("./pages/ResearchAidsDashboard"));
+const ResearcherProfile = lazy(() => import("./pages/ResearcherProfile"));
+const CoAuthorWorkspace = lazy(() => import("./pages/CoAuthorWorkspace"));
+const WorkspaceDetails = lazy(() => import("./pages/WorkspaceDetails"));
+const AIAssistant = lazy(() => import("./pages/AIAssistant"));
+const Messaging = lazy(() => import("./pages/Messaging"));
+const PerformanceTracking = lazy(() => import("./pages/PerformanceTracking"));
+
+// Public pages accessible to unauthenticated users
+const AboutUs = lazy(() => import("./pages/AboutUs"));
+const Contact = lazy(() => import("./pages/Contact"));
+const HowItWorks = lazy(() => import("./pages/HowItWorks"));
+const Partnerships = lazy(() => import("./pages/Partnerships"));
+const Blogs = lazy(() => import("./pages/Blogs"));
+
+// Protected pages that require authentication
+const Researchers = lazy(() => import("./pages/Researchers"));
+const ResearchAides = lazy(() => import("./pages/ResearchAides"));
+
+// Authentication pages
+const Login = lazy(() => import("./pages/Login"));
+const StudentSignup = lazy(() => import("./pages/StudentSignup"));
+const ResearcherSignup = lazy(() => import("./pages/ResearcherSignup"));
+const ResearchAidSignup = lazy(() => import("./pages/ResearchAidSignup"));
+const BookConsultation = lazy(() => import("./pages/BookConsultation"));
+const Sessions = lazy(() => import("./pages/Sessions"));
+
+const AccountSettings = lazy(() => import("./pages/AccountSettings")); // Import the AccountSettings component
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <LanguageProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <div className="flex">
+              <Sidebar /> {/* Add the Sidebar component */}
+              <div className="flex-1 ml-64 p-4 overflow-y-auto">
+                <Suspense fallback={<LoadingSpinner size="lg" />}>
+                  <Routes>
+                    {/* Public routes - accessible without authentication */}
+                    <Route path="/" element={<Index />} />
+                    <Route path="/about" element={<AboutUs />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/how-it-works" element={<HowItWorks />} />
+                    <Route path="/partnerships" element={<Partnerships />} />
+                    <Route path="/blogs" element={<Blogs />} />
+                    <Route path="/co-author-workspace" element={<CoAuthorWorkspace />} />
+                    
+                    {/* Authentication routes */}
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/student-signup" element={<StudentSignup />} />
+                    <Route path="/researcher-signup" element={<ResearcherSignup />} />
+                    <Route path="/research-aid-signup" element={<ResearchAidSignup />} />
+                    
+                    {/* Protected routes - require authentication */}
+                    <Route path="/researchers" element={
+                      <ProtectedRoute>
+                        <Researchers />
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/research-aids" element={
+                      <ProtectedRoute>
+                        <ResearchAides />
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/researcher/:id" element={
+                      <ProtectedRoute>
+                        <ResearcherProfile />
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/workspace/:projectId" element={
+                      <ProtectedRoute>
+                        <WorkspaceDetails />
+                      </ProtectedRoute>
+                    } />
+                    
+                    {/* Dashboard routes - require authentication */}
+                    <Route path="/dashboard" element={
+                     
+                        <Dashboard />
+                     
+                    } />
+                    <Route path="/booking" element={
+                      
+                        <BookConsultation />
+                      
+                    } />
+                    <Route path="/ai-assistant" element={
+                      
+                        <AIAssistant />
+                     
+                    } />
+                    <Route path="/researcher-dashboard" element={
+                      <ProtectedRoute>
+                        <ResearcherDashboard />
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/research-aids-dashboard" element={
+                      <ProtectedRoute>
+                        <ResearchAidsDashboard />
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/sessions" element={
+                      
+                        <Sessions />
+                      
+                    } />
+                    <Route path="/messaging" element={
+                    
+                        <Messaging />
+                     
+                    } />
+                    <Route path="/performance-tracking" element={
+                    
+                        <PerformanceTracking />
+                      
+                    } />
+                    <Route path="/account-settings" element={ // Add the route for AccountSettings
+                      
+                        <AccountSettings />
+                      
+                    } />
+                  </Routes>
+                </Suspense>
+              </div>
+            </div>
+          </BrowserRouter>
+        </TooltipProvider>
+      </AuthProvider>
+    </LanguageProvider>
+  </QueryClientProvider>
+);
+
+export default App;
